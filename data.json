@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:54:18.720Z",
+ "updated": "2026-12-18T21:54:18.723Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -683,6 +683,26 @@
   {
    "u": "gadjimuradov_denga",
    "ts": 1797626908234,
+   "followed": true
+  },
+  {
+   "u": "ibrash.kka",
+   "ts": 1797627372543,
+   "followed": true
+  },
+  {
+   "u": "makedonskiy__1",
+   "ts": 1797628499208,
+   "followed": true
+  },
+  {
+   "u": "1_hattab_",
+   "ts": 1797629256171,
+   "followed": true
+  },
+  {
+   "u": "ibrashka_91",
+   "ts": 1797629662782,
    "followed": true
   }
  ]
