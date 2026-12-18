@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:54:18.732Z",
+ "updated": "2026-12-18T23:54:18.723Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -623,7 +623,7 @@
   {
    "u": "adilbiy_sadriev",
    "ts": 1797620805525,
-   "followed": false
+   "followed": true
   },
   {
    "u": "umka23071983",
@@ -723,6 +723,16 @@
   {
    "u": "gadzhilavov_official",
    "ts": 1797634087509,
+   "followed": true
+  },
+  {
+   "u": "shamill.rg",
+   "ts": 1797634954345,
+   "followed": true
+  },
+  {
+   "u": "__makhmudovv__67",
+   "ts": 1797635518010,
    "followed": true
   }
  ]
