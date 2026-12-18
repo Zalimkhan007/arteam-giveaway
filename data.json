@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:54:18.674Z",
+ "updated": "2026-12-18T16:54:18.714Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -503,6 +503,66 @@
   {
    "u": "isaev._.21",
    "ts": 1797608153249,
+   "followed": true
+  },
+  {
+   "u": "zarina.siai",
+   "ts": 1797609406208,
+   "followed": true
+  },
+  {
+   "u": "mutashev74",
+   "ts": 1797610122377,
+   "followed": true
+  },
+  {
+   "u": "15.ibragimo.v",
+   "ts": 1797610159955,
+   "followed": false
+  },
+  {
+   "u": "ibragimov90836",
+   "ts": 1797610321768,
+   "followed": true
+  },
+  {
+   "u": "islamakv",
+   "ts": 1797610479927,
+   "followed": true
+  },
+  {
+   "u": "vertsew",
+   "ts": 1797610735071,
+   "followed": true
+  },
+  {
+   "u": "muhammad_ismailgadzhiew17",
+   "ts": 1797610847005,
+   "followed": true
+  },
+  {
+   "u": "t.a.m.i.k_0.5",
+   "ts": 1797610923948,
+   "followed": true
+  },
+  {
+   "u": "rjbvch1",
+   "ts": 1797610956560,
+   "followed": true
+  },
+  {
+   "u": "diced_chcnx",
+   "ts": 1797611041563,
+   "followed": true
+  },
+  {
+   "u": "akhmed.2015",
+   "ts": 1797611900040,
+   "followed": true
+  },
+  {
+   "u": "naima19912024",
+   "ts": 1797612391103,
    "followed": true
   }
  ]
