@@ -58,7 +58,18 @@
   .tag.bad { background: var(--red-dim); color: var(--red); }
   .tag.unk { background: #2a3530; color: var(--muted); }
   .empty { color: var(--muted); text-align: center; padding: 24px 0; }
-  @media (max-width: 520px) { .stat .n { font-size: 22px; } h1 { font-size: 22px; } .meta { text-align: left; } }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .table-wrap { overflow-x: auto; margin: 0 -4px; }
+  td a { word-break: break-all; }
+  @media (max-width: 520px) {
+    .wrap { padding: 16px 12px 48px; }
+    .stat { padding: 10px; } .stat .n { font-size: 22px; } .stat .l { font-size: 12px; }
+    h1 { font-size: 22px; } .meta { text-align: left; }
+    .card { padding: 12px; }
+    th, td { padding: 8px 5px; font-size: 14px; }
+    th:first-child, td.num { display: none; }
+    .seg button { padding: 7px 9px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -94,10 +105,10 @@
       </div>
       <input class="search" id="q" placeholder="Ник">
     </div>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Ник</th><th>Отметка</th><th>Подписка</th></tr></thead>
       <tbody id="rows"></tbody>
-    </table>
+    </table></div>
   </div>
 </div>
 
