@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:54:18.735Z",
+ "updated": "2026-12-18T20:54:18.720Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -653,6 +653,36 @@
   {
    "u": "nuriyat0378",
    "ts": 1797622716573,
+   "followed": true
+  },
+  {
+   "u": "ashura.r.26",
+   "ts": 1797623787583,
+   "followed": true
+  },
+  {
+   "u": "h333hh.h",
+   "ts": 1797624039692,
+   "followed": true
+  },
+  {
+   "u": "nol05_7",
+   "ts": 1797624866494,
+   "followed": true
+  },
+  {
+   "u": "khakimov_daniyal",
+   "ts": 1797625163283,
+   "followed": true
+  },
+  {
+   "u": "arap1ev",
+   "ts": 1797625773386,
+   "followed": true
+  },
+  {
+   "u": "gadjimuradov_denga",
+   "ts": 1797626908234,
    "followed": true
   }
  ]
