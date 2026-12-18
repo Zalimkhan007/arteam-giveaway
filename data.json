@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:54:18.723Z",
+ "updated": "2026-12-18T22:54:18.732Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -703,6 +703,26 @@
   {
    "u": "ibrashka_91",
    "ts": 1797629662782,
+   "followed": true
+  },
+  {
+   "u": "rasul_._.___",
+   "ts": 1797631371807,
+   "followed": true
+  },
+  {
+   "u": "gadzhiev.50",
+   "ts": 1797632341846,
+   "followed": true
+  },
+  {
+   "u": "koran_117_",
+   "ts": 1797632404119,
+   "followed": true
+  },
+  {
+   "u": "gadzhilavov_official",
+   "ts": 1797634087509,
    "followed": true
   }
  ]
