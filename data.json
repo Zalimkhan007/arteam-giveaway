@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:54:17.851Z",
+ "updated": "2026-12-18T15:54:18.674Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -433,6 +433,76 @@
   {
    "u": "70.shamil",
    "ts": 1797605498393,
+   "followed": true
+  },
+  {
+   "u": "raxa22222",
+   "ts": 1797605934520,
+   "followed": true
+  },
+  {
+   "u": "umalat_makhmurzaev",
+   "ts": 1797606000988,
+   "followed": true
+  },
+  {
+   "u": "temirsultanovvvv.1",
+   "ts": 1797606281744,
+   "followed": true
+  },
+  {
+   "u": "muradikk.111",
+   "ts": 1797606308894,
+   "followed": false
+  },
+  {
+   "u": "kurbanov.a63",
+   "ts": 1797606417440,
+   "followed": true
+  },
+  {
+   "u": "asi.ta",
+   "ts": 1797606455584,
+   "followed": true
+  },
+  {
+   "u": "halafikomarhbo",
+   "ts": 1797606816589,
+   "followed": true
+  },
+  {
+   "u": "kalimul1a_khangishiev",
+   "ts": 1797606915387,
+   "followed": true
+  },
+  {
+   "u": "molchi_da",
+   "ts": 1797606997151,
+   "followed": false
+  },
+  {
+   "u": "marat_kaplanov_",
+   "ts": 1797607044613,
+   "followed": true
+  },
+  {
+   "u": "dzimbo002",
+   "ts": 1797607310250,
+   "followed": true
+  },
+  {
+   "u": "gadzhiev.211",
+   "ts": 1797607376123,
+   "followed": false
+  },
+  {
+   "u": "ramazan.l1l",
+   "ts": 1797607502322,
+   "followed": true
+  },
+  {
+   "u": "isaev._.21",
+   "ts": 1797608153249,
    "followed": true
   }
  ]
