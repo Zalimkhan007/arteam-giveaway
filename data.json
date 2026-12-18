@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:54:18.709Z",
+ "updated": "2026-12-18T19:54:18.735Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -618,6 +618,41 @@
   {
    "u": "gadji_official10",
    "ts": 1797617615037,
+   "followed": true
+  },
+  {
+   "u": "adilbiy_sadriev",
+   "ts": 1797620805525,
+   "followed": false
+  },
+  {
+   "u": "umka23071983",
+   "ts": 1797620858179,
+   "followed": true
+  },
+  {
+   "u": "arsen_8_8",
+   "ts": 1797621140987,
+   "followed": true
+  },
+  {
+   "u": "gdzhv_m",
+   "ts": 1797622175949,
+   "followed": false
+  },
+  {
+   "u": "r1ggimov",
+   "ts": 1797622431767,
+   "followed": true
+  },
+  {
+   "u": "mmaevv77",
+   "ts": 1797622483962,
+   "followed": true
+  },
+  {
+   "u": "nuriyat0378",
+   "ts": 1797622716573,
    "followed": true
   }
  ]
