@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:54:18.739Z",
+ "updated": "2026-12-19T01:54:18.778Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -738,6 +738,11 @@
   {
    "u": "djamal_.500_",
    "ts": 1797639214119,
+   "followed": true
+  },
+  {
+   "u": "kalamutdin500",
+   "ts": 1797643296086,
    "followed": true
   }
  ]
