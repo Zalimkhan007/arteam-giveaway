@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:54:18.812Z",
+ "updated": "2026-12-19T06:54:18.796Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -753,6 +753,21 @@
   {
    "u": "in.stag.ram.111",
    "ts": 1797657669328,
+   "followed": true
+  },
+  {
+   "u": "vnakayt117",
+   "ts": 1797660218328,
+   "followed": true
+  },
+  {
+   "u": "suleimanov_oficial",
+   "ts": 1797662215522,
+   "followed": true
+  },
+  {
+   "u": "isaa1303",
+   "ts": 1797662511044,
    "followed": true
   }
  ]
