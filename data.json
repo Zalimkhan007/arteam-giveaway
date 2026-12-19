@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:54:18.874Z",
+ "updated": "2026-12-19T13:54:19.492Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -863,6 +863,16 @@
   {
    "u": "arslanbek335",
    "ts": 1797684498374,
+   "followed": true
+  },
+  {
+   "u": "isbaniiat49",
+   "ts": 1797685540157,
+   "followed": true
+  },
+  {
+   "u": "dibir_gadzhi",
+   "ts": 1797685577144,
    "followed": true
   }
  ]
