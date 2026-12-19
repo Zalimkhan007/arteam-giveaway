@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-19T16:54:19.528Z",
+ "updated": "2026-12-19T17:54:19.653Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "\"undefined\" is not valid JSON",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -878,6 +878,11 @@
   {
    "u": "m77mmm10",
    "ts": 1797692784032,
+   "followed": true
+  },
+  {
+   "u": "angelikavarum",
+   "ts": 1797701255471,
    "followed": true
   }
  ]
