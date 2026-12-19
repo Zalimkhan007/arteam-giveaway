@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:54:18.795Z",
+ "updated": "2026-12-19T05:54:18.812Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -748,6 +748,11 @@
   {
    "u": "gebekov_rr",
    "ts": 1797653776754,
+   "followed": true
+  },
+  {
+   "u": "in.stag.ram.111",
+   "ts": 1797657669328,
    "followed": true
   }
  ]
