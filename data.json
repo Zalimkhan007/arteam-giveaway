@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-19T21:54:19.707Z",
+ "updated": "2026-12-19T22:54:18.715Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "\"undefined\" is not valid JSON",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -218,7 +218,7 @@
   {
    "u": "agarzaev_25",
    "ts": 1797601716503,
-   "followed": true
+   "followed": false
   },
   {
    "u": "mmaaaa790",
@@ -881,8 +881,33 @@
    "followed": true
   },
   {
+   "u": "salavatov_62",
+   "ts": 1797700285191,
+   "followed": true
+  },
+  {
    "u": "angelikavarum",
    "ts": 1797701255471,
+   "followed": true
+  },
+  {
+   "u": "shafi_akhmedov",
+   "ts": 1797704442336,
+   "followed": false
+  },
+  {
+   "u": "abi_magomedov",
+   "ts": 1797713284000,
+   "followed": true
+  },
+  {
+   "u": "avarskiy.smm",
+   "ts": 1797715845072,
+   "followed": true
+  },
+  {
+   "u": "akhmad_avarskiy",
+   "ts": 1797716262268,
    "followed": true
   }
  ]
