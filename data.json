@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:54:18.853Z",
+ "updated": "2026-12-19T11:54:18.861Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -853,6 +853,11 @@
   {
    "u": "islam.ksaa1",
    "ts": 1797677584295,
+   "followed": true
+  },
+  {
+   "u": "sultanmuhamad777",
+   "ts": 1797679321728,
    "followed": true
   }
  ]
