@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:54:18.828Z",
+ "updated": "2026-12-19T08:54:18.832Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -778,6 +778,31 @@
   {
    "u": "omarov_0099",
    "ts": 1797664411050,
+   "followed": true
+  },
+  {
+   "u": "muhammad__1998__",
+   "ts": 1797668199417,
+   "followed": true
+  },
+  {
+   "u": "adjievi7",
+   "ts": 1797668752585,
+   "followed": false
+  },
+  {
+   "u": "rocoo_gz",
+   "ts": 1797669275972,
+   "followed": true
+  },
+  {
+   "u": "kleopatra1002",
+   "ts": 1797669314405,
+   "followed": true
+  },
+  {
+   "u": "nejna_ya33",
+   "ts": 1797670035035,
    "followed": true
   }
  ]
