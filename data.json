@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:54:18.855Z",
+ "updated": "2026-12-19T10:54:18.853Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -823,6 +823,36 @@
   {
    "u": "__bez__imeni__91",
    "ts": 1797672425643,
+   "followed": true
+  },
+  {
+   "u": "ibn.suffyan",
+   "ts": 1797674702544,
+   "followed": true
+  },
+  {
+   "u": "anvar_salavatov_4",
+   "ts": 1797676248263,
+   "followed": true
+  },
+  {
+   "u": "isma1lov_v11",
+   "ts": 1797676339192,
+   "followed": true
+  },
+  {
+   "u": "unaev_77_",
+   "ts": 1797676603560,
+   "followed": false
+  },
+  {
+   "u": "1aydiev",
+   "ts": 1797677460985,
+   "followed": true
+  },
+  {
+   "u": "islam.ksaa1",
+   "ts": 1797677584295,
    "followed": true
   }
  ]
