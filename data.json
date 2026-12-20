@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:54:18.653Z",
+ "updated": "2026-12-20T00:54:18.688Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -908,6 +908,11 @@
   {
    "u": "akhmad_avarskiy",
    "ts": 1797716262268,
+   "followed": true
+  },
+  {
+   "u": "sungurov_7",
+   "ts": 1797726894599,
    "followed": true
   }
  ]
