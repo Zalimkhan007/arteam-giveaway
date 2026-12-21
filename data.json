@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:13:23.137Z",
+ "updated": "2026-12-21T08:20:05.820Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -1058,6 +1058,11 @@
   {
    "u": "dzhanbek_17",
    "ts": 1797840319946,
+   "followed": true
+  },
+  {
+   "u": "lamin_6042",
+   "ts": 1797841242896,
    "followed": true
   }
  ]
