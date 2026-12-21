@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T06:54:19.342Z",
+ "updated": "2026-12-21T07:15:58.477Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "\"undefined\" is not valid JSON",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -1053,6 +1053,16 @@
   {
    "u": "muhammad.e1187",
    "ts": 1797807784532,
+   "followed": true
+  },
+  {
+   "u": "liliavasilievna64",
+   "ts": 1797824070264,
+   "followed": true
+  },
+  {
+   "u": "kurbanow100",
+   "ts": 1797827933194,
    "followed": true
   }
  ]
