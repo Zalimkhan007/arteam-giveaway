@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-20T23:54:20.113Z",
+ "updated": "2026-12-21T00:54:20.076Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "\"undefined\" is not valid JSON",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -122,6 +122,11 @@
   },
   {
    "u": "_central_gym",
+   "ts": 1797600912152,
+   "followed": false
+  },
+  {
+   "u": "centr_77777",
    "ts": 1797600912152,
    "followed": true
   },
@@ -668,7 +673,7 @@
   {
    "u": "h333hh.h",
    "ts": 1797624039692,
-   "followed": true
+   "followed": false
   },
   {
    "u": "nol05_7",
@@ -843,7 +848,7 @@
   {
    "u": "unaev_77_",
    "ts": 1797676603560,
-   "followed": false
+   "followed": true
   },
   {
    "u": "1aydiev",
@@ -913,6 +918,141 @@
   {
    "u": "sungurov_7",
    "ts": 1797726894599,
+   "followed": true
+  },
+  {
+   "u": "khuncer_abi",
+   "ts": 1797750862729,
+   "followed": true
+  },
+  {
+   "u": "mutalimov777",
+   "ts": 1797761661348,
+   "followed": true
+  },
+  {
+   "u": "sggrt.7",
+   "ts": 1797770083090,
+   "followed": true
+  },
+  {
+   "u": "friends555.05",
+   "ts": 1797775194459,
+   "followed": true
+  },
+  {
+   "u": "perso.na66",
+   "ts": 1797775431317,
+   "followed": true
+  },
+  {
+   "u": "iakhiaev100",
+   "ts": 1797775751647,
+   "followed": true
+  },
+  {
+   "u": "dzhabrail_mikhratov",
+   "ts": 1797777010842,
+   "followed": true
+  },
+  {
+   "u": "aliaskhabov_27",
+   "ts": 1797777565250,
+   "followed": true
+  },
+  {
+   "u": "yunussovv1",
+   "ts": 1797778704060,
+   "followed": true
+  },
+  {
+   "u": "ramazanov75kg",
+   "ts": 1797783394355,
+   "followed": true
+  },
+  {
+   "u": "korraan1",
+   "ts": 1797784350556,
+   "followed": true
+  },
+  {
+   "u": "azhaabdurakhmanovna",
+   "ts": 1797786423994,
+   "followed": true
+  },
+  {
+   "u": "varotok",
+   "ts": 1797789619823,
+   "followed": true
+  },
+  {
+   "u": "umm__imana",
+   "ts": 1797789989930,
+   "followed": false
+  },
+  {
+   "u": "magomdovv.09836",
+   "ts": 1797791637489,
+   "followed": false
+  },
+  {
+   "u": "gam1dov.alimhan",
+   "ts": 1797793497965,
+   "followed": true
+  },
+  {
+   "u": "pa.ti.ma",
+   "ts": 1797796197278,
+   "followed": true
+  },
+  {
+   "u": "ibrahimsport1401",
+   "ts": 1797798697553,
+   "followed": true
+  },
+  {
+   "u": "lovely381131",
+   "ts": 1797799116306,
+   "followed": false
+  },
+  {
+   "u": "fitch.1",
+   "ts": 1797803757972,
+   "followed": true
+  },
+  {
+   "u": "tamer.sup",
+   "ts": 1797806843133,
+   "followed": true
+  },
+  {
+   "u": "chur.chaevv",
+   "ts": 1797807102667,
+   "followed": true
+  },
+  {
+   "u": "kerim.urus",
+   "ts": 1797807272264,
+   "followed": true
+  },
+  {
+   "u": "turpibnalu",
+   "ts": 1797807403528,
+   "followed": true
+  },
+  {
+   "u": "turpal.alii1",
+   "ts": 1797807530601,
+   "followed": true
+  },
+  {
+   "u": "ahm_edikk",
+   "ts": 1797807648544,
+   "followed": true
+  },
+  {
+   "u": "muhammad.e1187",
+   "ts": 1797807784532,
    "followed": true
   }
  ]
