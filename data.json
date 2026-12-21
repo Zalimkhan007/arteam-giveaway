@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:22:49.345Z",
+ "updated": "2026-12-21T08:04:49.779Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
  "ok": true,
  "error": null,
@@ -33,7 +33,7 @@
   {
    "u": "abushev.10",
    "ts": 1797599300703,
-   "followed": false
+   "followed": true
   },
   {
    "u": "mag1mus",
@@ -121,11 +121,6 @@
    "followed": true
   },
   {
-   "u": "_central_gym",
-   "ts": 1797600912152,
-   "followed": false
-  },
-  {
    "u": "centr_77777",
    "ts": 1797600912152,
    "followed": true
@@ -193,7 +188,7 @@
   {
    "u": "gadzhiev.554",
    "ts": 1797601458180,
-   "followed": false
+   "followed": true
   },
   {
    "u": "1_rasul__",
@@ -253,7 +248,7 @@
   {
    "u": "mus1afaev.01",
    "ts": 1797602032616,
-   "followed": false
+   "followed": true
   },
   {
    "u": "_kkkk_65",
@@ -273,12 +268,7 @@
   {
    "u": "b.0.r.z_23",
    "ts": 1797602848766,
-   "followed": false
-  },
-  {
-   "u": "xwxw.77",
-   "ts": 1797602861147,
-   "followed": false
+   "followed": true
   },
   {
    "u": "isl.aamm_",
@@ -388,7 +378,7 @@
   {
    "u": "gadzhiev.797",
    "ts": 1797604621842,
-   "followed": false
+   "followed": true
   },
   {
    "u": "maga.zabitov",
@@ -463,7 +453,7 @@
   {
    "u": "muradikk.111",
    "ts": 1797606308894,
-   "followed": false
+   "followed": true
   },
   {
    "u": "kurbanov.a63",
@@ -503,7 +493,7 @@
   {
    "u": "gadzhiev.211",
    "ts": 1797607376123,
-   "followed": false
+   "followed": true
   },
   {
    "u": "ramazan.l1l",
@@ -528,7 +518,7 @@
   {
    "u": "15.ibragimo.v",
    "ts": 1797610159955,
-   "followed": false
+   "followed": true
   },
   {
    "u": "ibragimov90836",
@@ -1063,6 +1053,11 @@
   {
    "u": "kurbanow100",
    "ts": 1797827933194,
+   "followed": true
+  },
+  {
+   "u": "dzhanbek_17",
+   "ts": 1797840319946,
    "followed": true
   }
  ]
