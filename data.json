@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T10:10:31.312Z",
+ "updated": "2026-12-21T10:54:18.964Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": true,
- "error": null,
+ "ok": false,
+ "error": "Ошибка на странице Instagram: TypeError: Failed to fetch",
  "followersTotal": null,
  "participants": [
   {
@@ -1079,6 +1079,36 @@
    "u": "madina250218",
    "ts": 1797846692786,
    "followed": true
+  },
+  {
+   "u": "ma_gomed97",
+   "ts": 1797848864779,
+   "followed": null
+  },
+  {
+   "u": "sha_ri_pov",
+   "ts": 1797849645080,
+   "followed": null
+  },
+  {
+   "u": "my7lum",
+   "ts": 1797849735035,
+   "followed": null
+  },
+  {
+   "u": "abdulatipov.aaa",
+   "ts": 1797849813397,
+   "followed": null
+  },
+  {
+   "u": "_margana_parfum_",
+   "ts": 1797849981650,
+   "followed": null
+  },
+  {
+   "u": "rrrrrrrrrasul",
+   "ts": 1797850448555,
+   "followed": null
   }
  ]
 }
