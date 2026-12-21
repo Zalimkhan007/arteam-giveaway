@@ -32,6 +32,7 @@
   .stepper button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: #1c2622; color: var(--text); font-size: 18px; cursor: pointer; }
   .stepper .v { min-width: 22px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
   .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--green); color: #06210f; }
+  a.btn { text-decoration: none; white-space: nowrap; }
   .btn:disabled { opacity: .5; cursor: default; }
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
   .spin { font-size: 22px; font-weight: 700; text-align: center; padding: 18px 0 6px; min-height: 62px; color: var(--gold); display: none; }
@@ -84,7 +85,7 @@
   </header>
   <div class="alert" id="alert"></div>
 
-  <div class="refresh" id="refresh"><button class="btn" id="refreshBtn">Обновить сейчас</button><span id="refreshInfo" role="status"></span></div>
+  <div class="refresh" id="refresh"><a class="btn" id="refreshBtn" target="_blank" rel="noopener">Обновить сейчас</a><span id="refreshInfo" role="status"></span></div>
 
   <div class="stats" id="stats">
     <div class="stat"><div class="n" id="sAll">0</div><div class="l">Отметили</div></div>
@@ -209,38 +210,29 @@ async function load() {
   try { const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { data = await r.json(); render(); } } catch { /* offline */ }
 }
 
-// Ручной запуск: ключ приходит один раз в личной ссылке (#k=…) и хранится только в этом браузере.
-const NTFY = "https://ntfy.sh", ACK_MS = 20000, POLL_MS = 10000, GIVE_UP_MS = 15 * 60000;
-const STATUS = { started: "Идёт сбор, 5–8 минут", busy: "Сбор уже идёт", done: "Собрано, публикуется", error: "Сбор не прошёл" };
-let key = null;
+// Ручной запуск: кнопка открывает готовую заявку на GitHub, ноутбук выполняет заявки только владельца репозитория.
+// Метка #admin лишь показывает кнопку в этом браузере, прав она не даёт.
+const REQUEST_URL = "https://github.com/Zalimkhan007/arteam-giveaway/issues/new?title=" + encodeURIComponent("Обновить сейчас");
+const POLL_MS = 10000, GIVE_UP_MS = 15 * 60000;
+let admin = location.hash === "#admin", waiting = null;
 try {
-  const k = (location.hash.match(/^#k=([\w-]{20,64})$/) || [])[1];
-  if (k) { localStorage.setItem("arteamKey", k); key = k; history.replaceState(null, "", location.pathname); }
-  key = key || localStorage.getItem("arteamKey");
-} catch { /* хранилище недоступно — кнопка работает только по ссылке */ }
+  if (admin) localStorage.setItem("arteamAdmin", "1");
+  admin = admin || localStorage.getItem("arteamAdmin") === "1";
+} catch { /* хранилище недоступно — кнопка видна только по ссылке с #admin */ }
 
-async function refreshNow() {
-  const before = data.updated, btn = $("refreshBtn"), info = $("refreshInfo");
-  btn.disabled = true; info.textContent = "Отправляю…";
-  const es = new EventSource(`${NTFY}/${key}-s/sse`);
-  let ack, poll, stop;
-  const finish = text => { es.close(); clearTimeout(ack); clearInterval(poll); clearTimeout(stop); btn.disabled = false; info.textContent = text; };
-  es.onmessage = e => {
-    let m; try { m = JSON.parse(e.data).message; } catch { return; }
-    if (!STATUS[m]) return;
-    clearTimeout(ack); info.textContent = STATUS[m];
-    if (m === "error") load().then(() => finish(STATUS.error));
-  };
-  try {
-    await new Promise((ok, bad) => { es.onopen = ok; setTimeout(() => bad(new Error("нет связи")), 10000); });
-    const r = await fetch(`${NTFY}/${key}`, { method: "POST", body: "run" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-  } catch { return finish("Не отправилось, попробуйте ещё раз"); }
-  ack = setTimeout(() => finish("Ноутбук не отвечает: он выключен или без интернета"), ACK_MS);
-  poll = setInterval(async () => { await load(); if (data.updated !== before) finish(data.ok === false ? STATUS.error : "Обновлено"); }, POLL_MS);
-  stop = setTimeout(() => finish("Слишком долго, проверьте ноутбук"), GIVE_UP_MS);
+function waitForUpdate() {
+  clearInterval(waiting);
+  const before = data.updated, until = Date.now() + GIVE_UP_MS, info = $("refreshInfo");
+  info.textContent = "Жду сбор, 5–8 минут после заявки";
+  waiting = setInterval(async () => {
+    await load();
+    const isNew = data.updated !== before;
+    if (!isNew && Date.now() < until) return;
+    clearInterval(waiting);
+    info.textContent = !isNew ? "Обновления нет: проверьте заявку и ноутбук" : data.ok === false ? "Сбор не прошёл" : "Обновлено";
+  }, POLL_MS);
 }
-if (key) { $("refresh").style.display = "flex"; $("refreshBtn").onclick = refreshNow; }
+if (admin) { $("refresh").style.display = "flex"; $("refreshBtn").href = REQUEST_URL; $("refreshBtn").onclick = waitForUpdate; }
 
 load(); setInterval(load, 5 * 60000); setInterval(renderMeta, 30000);
 </script>
