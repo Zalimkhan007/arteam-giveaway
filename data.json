@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T09:54:18.950Z",
+ "updated": "2026-12-21T10:10:31.312Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "Happ выключен — включите VPN, сбор продолжится сам",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -783,7 +783,7 @@
   {
    "u": "adjievi7",
    "ts": 1797668752585,
-   "followed": false
+   "followed": true
   },
   {
    "u": "rocoo_gz",
@@ -1063,6 +1063,21 @@
   {
    "u": "lamin_6042",
    "ts": 1797841242896,
+   "followed": true
+  },
+  {
+   "u": "azts28",
+   "ts": 1797843457853,
+   "followed": true
+  },
+  {
+   "u": "adjiev.l7",
+   "ts": 1797846351916,
+   "followed": true
+  },
+  {
+   "u": "madina250218",
+   "ts": 1797846692786,
    "followed": true
   }
  ]
