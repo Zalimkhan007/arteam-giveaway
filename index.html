@@ -57,12 +57,16 @@
   .tag.ok { background: var(--green-dim); color: var(--green); }
   .tag.bad { background: var(--red-dim); color: var(--red); }
   .tag.unk { background: #2a3530; color: var(--muted); }
+  .refresh { display: none; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+  .stat.unk { display: none; } .stat.unk .n { color: var(--gold); }
+  .stats.has-unk { grid-template-columns: repeat(4, minmax(0, 1fr)); } .stats.has-unk .stat.unk { display: block; }
   .empty { color: var(--muted); text-align: center; padding: 24px 0; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .table-wrap { overflow-x: auto; margin: 0 -4px; }
   td a { word-break: break-all; }
   @media (max-width: 520px) {
     .wrap { padding: 16px 12px 48px; }
+    .stats.has-unk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stat { padding: 10px; } .stat .n { font-size: 22px; } .stat .l { font-size: 12px; }
     h1 { font-size: 22px; } .meta { text-align: left; }
     .card { padding: 12px; }
@@ -80,10 +84,13 @@
   </header>
   <div class="alert" id="alert"></div>
 
-  <div class="stats">
+  <div class="refresh" id="refresh"><button class="btn" id="refreshBtn">Обновить сейчас</button><span id="refreshInfo" role="status"></span></div>
+
+  <div class="stats" id="stats">
     <div class="stat"><div class="n" id="sAll">0</div><div class="l">Отметили</div></div>
     <div class="stat ok"><div class="n" id="sOk">0</div><div class="l">Засчитаны</div></div>
     <div class="stat bad"><div class="n" id="sBad">0</div><div class="l">Не подписаны</div></div>
+    <div class="stat unk"><div class="n" id="sUnk">0</div><div class="l">Проверяются</div></div>
   </div>
 
   <div class="card">
@@ -101,7 +108,7 @@
   <div class="card">
     <div class="tools">
       <div class="seg" id="seg">
-        <button data-f="all" class="on">Все</button><button data-f="ok">Засчитаны</button><button data-f="bad">Не подписаны</button>
+        <button data-f="all" class="on">Все</button><button data-f="ok">Засчитаны</button><button data-f="bad">Не подписаны</button><button data-f="unk" id="fUnk" hidden>Проверяются</button>
       </div>
       <input class="search" id="q" placeholder="Ник">
     </div>
@@ -138,11 +145,12 @@ function renderMeta() {
 }
 
 function render() {
-  const ps = data.participants, ok = ps.filter(p => p.followed === true).length, bad = ps.filter(p => p.followed === false).length;
+  const ps = data.participants, ok = ps.filter(p => p.followed === true).length, bad = ps.filter(p => p.followed === false).length, unk = ps.length - ok - bad;
+  $("sUnk").textContent = unk; $("stats").classList.toggle("has-unk", unk > 0); $("fUnk").hidden = !unk && filter !== "unk";
   $("sAll").textContent = ps.length; $("sOk").textContent = ok; $("sBad").textContent = bad;
   const q = $("q").value.trim().toLowerCase().replace(/^@/, "");
   const list = ps.map((p, i) => ({ ...p, i: i + 1 }))
-    .filter(p => filter === "all" || (filter === "ok" ? p.followed === true : p.followed !== true))
+    .filter(p => filter === "all" || (filter === "ok" ? p.followed === true : filter === "bad" ? p.followed === false : p.followed !== true && p.followed !== false))
     .filter(p => !q || p.u.toLowerCase().includes(q));
   $("rows").innerHTML = list.length ? list.map(p => `<tr><td class="num">${p.i}</td><td>${link(p.u)}</td><td class="time">${fmt(p.ts)}</td><td>${
     p.followed === true ? '<span class="tag ok">подписан</span>' : p.followed === false ? '<span class="tag bad">нет</span>' : '<span class="tag unk">проверяется</span>'}</td></tr>`).join("")
@@ -200,6 +208,40 @@ $("copyBtn").onclick = copyResult;
 async function load() {
   try { const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { data = await r.json(); render(); } } catch { /* offline */ }
 }
+
+// Ручной запуск: ключ приходит один раз в личной ссылке (#k=…) и хранится только в этом браузере.
+const NTFY = "https://ntfy.sh", ACK_MS = 20000, POLL_MS = 10000, GIVE_UP_MS = 15 * 60000;
+const STATUS = { started: "Идёт сбор, 5–8 минут", busy: "Сбор уже идёт", done: "Собрано, публикуется", error: "Сбор не прошёл" };
+let key = null;
+try {
+  const k = (location.hash.match(/^#k=([\w-]{20,64})$/) || [])[1];
+  if (k) { localStorage.setItem("arteamKey", k); key = k; history.replaceState(null, "", location.pathname); }
+  key = key || localStorage.getItem("arteamKey");
+} catch { /* хранилище недоступно — кнопка работает только по ссылке */ }
+
+async function refreshNow() {
+  const before = data.updated, btn = $("refreshBtn"), info = $("refreshInfo");
+  btn.disabled = true; info.textContent = "Отправляю…";
+  const es = new EventSource(`${NTFY}/${key}-s/sse`);
+  let ack, poll, stop;
+  const finish = text => { es.close(); clearTimeout(ack); clearInterval(poll); clearTimeout(stop); btn.disabled = false; info.textContent = text; };
+  es.onmessage = e => {
+    let m; try { m = JSON.parse(e.data).message; } catch { return; }
+    if (!STATUS[m]) return;
+    clearTimeout(ack); info.textContent = STATUS[m];
+    if (m === "error") load().then(() => finish(STATUS.error));
+  };
+  try {
+    await new Promise((ok, bad) => { es.onopen = ok; setTimeout(() => bad(new Error("нет связи")), 10000); });
+    const r = await fetch(`${NTFY}/${key}`, { method: "POST", body: "run" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+  } catch { return finish("Не отправилось, попробуйте ещё раз"); }
+  ack = setTimeout(() => finish("Ноутбук не отвечает: он выключен или без интернета"), ACK_MS);
+  poll = setInterval(async () => { await load(); if (data.updated !== before) finish(data.ok === false ? STATUS.error : "Обновлено"); }, POLL_MS);
+  stop = setTimeout(() => finish("Слишком долго, проверьте ноутбук"), GIVE_UP_MS);
+}
+if (key) { $("refresh").style.display = "flex"; $("refreshBtn").onclick = refreshNow; }
+
 load(); setInterval(load, 5 * 60000); setInterval(renderMeta, 30000);
 </script>
 </body>
