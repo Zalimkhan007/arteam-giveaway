@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T07:54:19.705Z",
+ "updated": "2026-12-22T08:02:11.247Z",
  "contestEnd": "2026-12-21T20:59:59.000Z",
- "ok": false,
- "error": "Happ выключен — включите VPN, сбор продолжится сам",
+ "ok": true,
+ "error": null,
  "followersTotal": null,
  "participants": [
   {
@@ -363,7 +363,7 @@
   {
    "u": "13.senjo",
    "ts": 1797604500337,
-   "followed": false
+   "followed": true
   },
   {
    "u": "khanov.kasum",
@@ -983,7 +983,7 @@
   {
    "u": "magomdovv.09836",
    "ts": 1797791637489,
-   "followed": false
+   "followed": true
   },
   {
    "u": "gam1dov.alimhan",
@@ -1083,32 +1083,297 @@
   {
    "u": "ma_gomed97",
    "ts": 1797848864779,
-   "followed": null
+   "followed": true
   },
   {
    "u": "sha_ri_pov",
    "ts": 1797849645080,
-   "followed": null
+   "followed": true
   },
   {
    "u": "my7lum",
    "ts": 1797849735035,
-   "followed": null
+   "followed": true
   },
   {
    "u": "abdulatipov.aaa",
    "ts": 1797849813397,
-   "followed": null
+   "followed": true
   },
   {
    "u": "_margana_parfum_",
    "ts": 1797849981650,
-   "followed": null
+   "followed": true
   },
   {
    "u": "rrrrrrrrrasul",
    "ts": 1797850448555,
-   "followed": null
+   "followed": true
+  },
+  {
+   "u": "1.ibragimov",
+   "ts": 1797852386622,
+   "followed": true
+  },
+  {
+   "u": "adzhiev77kk",
+   "ts": 1797855098082,
+   "followed": true
+  },
+  {
+   "u": "gadjiev_rr_",
+   "ts": 1797857362976,
+   "followed": true
+  },
+  {
+   "u": "beton_105",
+   "ts": 1797857690028,
+   "followed": true
+  },
+  {
+   "u": "kadirbekov500",
+   "ts": 1797857904249,
+   "followed": true
+  },
+  {
+   "u": "oneblvble",
+   "ts": 1797859444729,
+   "followed": true
+  },
+  {
+   "u": "17.izav",
+   "ts": 1797859892954,
+   "followed": true
+  },
+  {
+   "u": "husainovvv_17",
+   "ts": 1797860334741,
+   "followed": true
+  },
+  {
+   "u": "zaynivov1",
+   "ts": 1797860536013,
+   "followed": true
+  },
+  {
+   "u": "_gadzhiev_05",
+   "ts": 1797862557441,
+   "followed": true
+  },
+  {
+   "u": "agamirzaevv0",
+   "ts": 1797862795367,
+   "followed": true
+  },
+  {
+   "u": "aaabdbdbd7",
+   "ts": 1797863644226,
+   "followed": true
+  },
+  {
+   "u": "murad__kaziev",
+   "ts": 1797863925612,
+   "followed": true
+  },
+  {
+   "u": "a1iev.dc",
+   "ts": 1797864779468,
+   "followed": true
+  },
+  {
+   "u": "ali1ramazanov",
+   "ts": 1797865654482,
+   "followed": true
+  },
+  {
+   "u": "i_abdullaew",
+   "ts": 1797868354481,
+   "followed": true
+  },
+  {
+   "u": "dinislam.amaev",
+   "ts": 1797868624632,
+   "followed": true
+  },
+  {
+   "u": "arsen_mautaliev",
+   "ts": 1797868931225,
+   "followed": true
+  },
+  {
+   "u": "roza_damaskaya",
+   "ts": 1797870063562,
+   "followed": true
+  },
+  {
+   "u": "love_of_nature1989",
+   "ts": 1797870180795,
+   "followed": true
+  },
+  {
+   "u": "asiyat_ekperova",
+   "ts": 1797870228630,
+   "followed": true
+  },
+  {
+   "u": "abaku_987_",
+   "ts": 1797870573624,
+   "followed": true
+  },
+  {
+   "u": "evgeniikambur",
+   "ts": 1797873352585,
+   "followed": true
+  },
+  {
+   "u": "eususj911",
+   "ts": 1797874702649,
+   "followed": true
+  },
+  {
+   "u": "ibrgmvv_11",
+   "ts": 1797874793810,
+   "followed": true
+  },
+  {
+   "u": "murtazalievv100",
+   "ts": 1797876306392,
+   "followed": true
+  },
+  {
+   "u": "gadjimuradov.007",
+   "ts": 1797877641505,
+   "followed": true
+  },
+  {
+   "u": "fatimaabdulaevna5",
+   "ts": 1797878012464,
+   "followed": true
+  },
+  {
+   "u": "shamil_imm",
+   "ts": 1797878132782,
+   "followed": true
+  },
+  {
+   "u": "magomedrasul_899",
+   "ts": 1797878652148,
+   "followed": true
+  },
+  {
+   "u": "gadjimuradov.99",
+   "ts": 1797878733475,
+   "followed": true
+  },
+  {
+   "u": "shamkhalov__777",
+   "ts": 1797878866364,
+   "followed": true
+  },
+  {
+   "u": "djafarov_abdulaziz",
+   "ts": 1797878944481,
+   "followed": true
+  },
+  {
+   "u": "shamill_magomedov_",
+   "ts": 1797878973059,
+   "followed": true
+  },
+  {
+   "u": "makhmud.070",
+   "ts": 1797879064739,
+   "followed": true
+  },
+  {
+   "u": "aisha_9926_",
+   "ts": 1797879284736,
+   "followed": true
+  },
+  {
+   "u": "magaking_01",
+   "ts": 1797879293721,
+   "followed": true
+  },
+  {
+   "u": "magomedov.079",
+   "ts": 1797879303867,
+   "followed": true
+  },
+  {
+   "u": "94abbbbonent",
+   "ts": 1797880139588,
+   "followed": true
+  },
+  {
+   "u": "akhmed_gadjimuradov",
+   "ts": 1797880147816,
+   "followed": true
+  },
+  {
+   "u": "dzhamily_95_05",
+   "ts": 1797880160106,
+   "followed": true
+  },
+  {
+   "u": "11dobray_zumri",
+   "ts": 1797880191935,
+   "followed": true
+  },
+  {
+   "u": "misri_hanova",
+   "ts": 1797880353865,
+   "followed": true
+  },
+  {
+   "u": "magomed_oov05",
+   "ts": 1797880383404,
+   "followed": true
+  },
+  {
+   "u": "05cbp930",
+   "ts": 1797880588098,
+   "followed": true
+  },
+  {
+   "u": "zarishkaa_05",
+   "ts": 1797880593319,
+   "followed": true
+  },
+  {
+   "u": "rasul_gadjimuradovich",
+   "ts": 1797880836631,
+   "followed": true
+  },
+  {
+   "u": "agabekovaa__a",
+   "ts": 1797881194438,
+   "followed": true
+  },
+  {
+   "u": "salim__gadzhiev",
+   "ts": 1797882084165,
+   "followed": true
+  },
+  {
+   "u": "rrrrrozxha",
+   "ts": 1797882734865,
+   "followed": true
+  },
+  {
+   "u": "hadijat11.04",
+   "ts": 1797882996812,
+   "followed": true
+  },
+  {
+   "u": "khovaling_city",
+   "ts": 1797886362978,
+   "followed": true
+  },
+  {
+   "u": "zaika_5432_",
+   "ts": 1797886389118,
+   "followed": true
   }
  ]
 }
