@@ -176,6 +176,7 @@ function randInt(n) { // честный случайный индекс без �
 const SPIN_MS = 2500, SPIN_TICK_MS = 70;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Места на странице сверху вниз: 5 → 1, ниже дополнительное. id = индекс приза или "r".
+const REPICK = "r"; // доп. место можно переизбрать, прежний человек больше не выпадет
 const SLOTS = [4, 3, 2, 1, 0].map(i => ({ id: String(i), place: String(i + 1), prize: PRIZES[i] }))
   .concat({ id: "r", place: "Доп", prize: "Дополнительное место" });
 let spinning = false;
@@ -185,7 +186,7 @@ function slotLi(s) {
   return `<li class="${s.id === "r" ? "reserve" : ""}${who ? " done" : ""}" data-slot="${s.id}">
     <div class="place">${esc(s.place)}</div>
     <div class="who" id="who-${s.id}">${who ? link(who.u) : ""}<div class="prize">${esc(s.prize)}</div></div>
-    ${who ? "" : `<button class="btn pick" data-slot="${s.id}"${spinning ? " disabled" : ""}>Выбрать</button>`}</li>`;
+    ${who && s.id !== REPICK ? "" : `<button class="btn pick${who ? " ghost" : ""}" data-slot="${s.id}"${spinning ? " disabled" : ""}>${who ? "Переизбрать" : "Выбрать"}</button>`}</li>`;
 }
 
 function renderSlots() {
@@ -197,9 +198,11 @@ function renderSlots() {
 }
 
 async function pickSlot(id) {
-  if (spinning || (lastDraw && lastDraw.picks[id])) return;
-  const draw = lastDraw || { at: Date.now(), poolList: eligible(), picks: {} };
-  const taken = new Set(Object.values(draw.picks).map(p => p.u));
+  const old = lastDraw && lastDraw.picks[id];
+  if (spinning || (old && id !== REPICK)) return;
+  const base = lastDraw || { at: Date.now(), poolList: eligible(), picks: {}, dropped: [] };
+  const draw = old ? { ...base, dropped: [...base.dropped, old] } : base;
+  const taken = new Set([...Object.values(draw.picks), ...draw.dropped].map(p => p.u));
   const rest = draw.poolList.filter(p => !taken.has(p.u));
   if (!rest.length) return;
   lastDraw = draw; spinning = true; renderSlots();
