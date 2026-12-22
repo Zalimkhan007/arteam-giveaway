@@ -62,6 +62,11 @@
   .stat.unk { display: none; } .stat.unk .n { color: var(--gold); }
   .stats.has-unk { grid-template-columns: repeat(4, minmax(0, 1fr)); } .stats.has-unk .stat.unk { display: block; }
   .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  .final { display: none; align-items: center; gap: 12px; background: #2a2410; border: 1px solid #5c4b17; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .final b { color: var(--gold); font-size: 17px; }
+  .final span { color: #e9dcb4; font-size: 14px; }
+  body.is-final .final { display: flex; }
+  body.is-final .refresh { display: none !important; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .table-wrap { overflow-x: auto; margin: 0 -4px; }
   td a { word-break: break-all; }
@@ -81,9 +86,10 @@
 <div class="wrap">
   <header>
     <h1>Розыгрыш <span>AR.TEAM</span></h1>
-    <div class="meta">Обновлено: <b id="upd">—</b><br>До конца: <b id="left">—</b></div>
+    <div class="meta" id="meta">Обновлено: <b id="upd">—</b><br>До конца: <b id="left">—</b></div>
   </header>
   <div class="alert" id="alert"></div>
+  <div class="final"><b>Итог</b><span id="finalText"></span></div>
 
   <div class="refresh" id="refresh"><a class="btn" id="refreshBtn" target="_blank" rel="noopener">Обновить сейчас</a><span id="refreshInfo" role="status"></span></div>
 
@@ -137,8 +143,16 @@ function ago(iso) {
 }
 
 function renderMeta() {
-  $("upd").textContent = data.updated ? ago(data.updated) : "—";
   const end = Date.parse(data.contestEnd || "2026-12-21T20:59:59Z"), d = end - Date.now();
+  const isFinal = d <= 0 && data.ok !== false && Date.parse(data.updated) > end;
+  document.body.classList.toggle("is-final", isFinal);
+  if (isFinal) {
+    $("meta").innerHTML = `Розыгрыш завершён<br>Приём закрыт: <b>${fmt(end)}</b> МСК`;
+    const ps = data.participants, ok = eligible().length;
+    $("finalText").textContent = `засчитаны ${ok} из ${ps.length}, не подписаны ${ps.length - ok} · данные на ${fmt(Date.parse(data.updated))} МСК`;
+    return;
+  }
+  $("upd").textContent = data.updated ? ago(data.updated) : "—";
   $("left").textContent = d <= 0 ? "завершён" : `${Math.floor(d / 864e5)} д ${Math.floor(d / 36e5) % 24} ч ${Math.floor(d / 6e4) % 60} мин`;
   const a = $("alert");
   if (data.ok === false) { a.style.display = "block"; a.textContent = "Последнее обновление не прошло: " + data.error; }
