@@ -30,6 +30,7 @@
   .stepper { display: flex; align-items: center; gap: 8px; }
   .stepper .lab { color: var(--muted); font-size: 13px; margin-right: 2px; }
   .stepper button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: #1c2622; color: var(--text); font-size: 18px; cursor: pointer; }
+  .stepper button:disabled { opacity: .4; cursor: default; }
   .stepper .v { min-width: 22px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
   .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--green); color: #06210f; }
   a.btn { text-decoration: none; white-space: nowrap; }
@@ -105,11 +106,11 @@
     <div class="draw-controls">
       <div class="stepper"><span class="lab">Победители</span><button data-k="win" data-d="-1">−</button><span class="v" id="vWin">5</span><button data-k="win" data-d="1">+</button></div>
       <div class="stepper"><span class="lab">Запасные</span><button data-k="res" data-d="-1">−</button><span class="v" id="vRes">3</span><button data-k="res" data-d="1">+</button></div>
-      <button class="btn" id="drawBtn">Выбрать</button>
+      <button class="btn" id="drawBtn">Выбрать 1 место</button>
     </div>
-    <div class="spin" id="spin"></div>
     <ol class="winners" id="winners"></ol>
-    <div class="draw-foot" id="drawFoot"><span id="drawInfo"></span><button class="btn ghost" id="copyBtn">Скопировать</button></div>
+    <div class="spin" id="spin"></div>
+    <div class="draw-foot" id="drawFoot"><span id="drawInfo"></span><button class="btn ghost" id="copyBtn">Скопировать</button><button class="btn ghost" id="resetBtn">Начать заново</button></div>
   </div>
 
   <div class="card">
@@ -179,46 +180,75 @@ function randInt(n) { // честный случайный индекс без �
   return a[0] % n;
 }
 
-function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const SPIN_MS = 2500, SPIN_TICK_MS = 70;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const slotName = i => i < counts.win ? `${i + 1} место` : `запасного ${i - counts.win + 1}`;
 
-async function draw() {
-  const pool = eligible();
-  const need = Math.min(counts.win + counts.res, pool.length);
-  if (!need) return;
-  $("drawBtn").disabled = true; $("winners").innerHTML = ""; $("drawFoot").style.display = "none";
+// Розыгрыш идёт по одному: каждое нажатие выбирает следующее место из тех, кто ещё не выбран.
+function syncDrawUi() {
+  const done = lastDraw ? lastDraw.picked.length : 0, total = counts.win + counts.res;
+  const left = lastDraw ? lastDraw.poolList.length - done : eligible().length;
+  const finished = done >= total || (lastDraw && left === 0);
+  $("drawBtn").hidden = finished;
+  $("drawBtn").textContent = "Выбрать " + slotName(done);
+  document.querySelectorAll(".stepper button").forEach(b => b.disabled = done > 0);
+  $("drawFoot").style.display = done ? "flex" : "none";
+  if (lastDraw) $("drawInfo").textContent = `${fmt(lastDraw.at)} · из ${lastDraw.poolList.length} засчитанных`;
+}
+
+async function drawNext() {
+  if (!lastDraw) {
+    const poolList = eligible();
+    if (!poolList.length) return;
+    lastDraw = { at: Date.now(), poolList, picked: [] };
+  }
+  const taken = new Set(lastDraw.picked.map(p => p.u));
+  const rest = lastDraw.poolList.filter(p => !taken.has(p.u));
+  if (!rest.length) return;
+  $("drawBtn").disabled = true; $("resetBtn").disabled = true;
   const spin = $("spin"); spin.style.display = "block";
   const t0 = Date.now();
-  while (Date.now() - t0 < 2200) { spin.textContent = "@" + pool[randInt(pool.length)].u; await new Promise(r => setTimeout(r, 70)); }
+  while (Date.now() - t0 < SPIN_MS) { spin.textContent = "@" + rest[randInt(rest.length)].u; await sleep(SPIN_TICK_MS); }
   spin.style.display = "none";
-  const picked = shuffle(pool).slice(0, need);
-  lastDraw = { at: Date.now(), pool: pool.length, picked };
-  const ol = $("winners");
-  for (let i = 0; i < picked.length; i++) {
-    const isRes = i >= counts.win, li = document.createElement("li");
-    if (isRes) li.className = "reserve";
-    li.innerHTML = `<div class="place">${isRes ? "З" + (i - counts.win + 1) : i + 1}</div><div class="who">${link(picked[i].u)}<div class="prize">${isRes ? "Запасной" : esc(PRIZES[i] || "Приз")}</div></div>`;
-    ol.appendChild(li);
-    await new Promise(r => setTimeout(r, 350));
+  const winner = rest[randInt(rest.length)], i = lastDraw.picked.length;
+  lastDraw = { ...lastDraw, at: Date.now(), picked: [...lastDraw.picked, winner] };
+  const isRes = i >= counts.win, li = document.createElement("li");
+  if (isRes) li.className = "reserve";
+  li.innerHTML = `<div class="place">${isRes ? "З" + (i - counts.win + 1) : i + 1}</div><div class="who">${link(winner.u)}<div class="prize">${isRes ? "Запасной" : esc(PRIZES[i] || "Приз")}</div></div>`;
+  $("winners").appendChild(li);
+  $("drawBtn").disabled = false; $("resetBtn").disabled = false;
+  syncDrawUi();
+}
+
+let resetArmed = null;
+function resetDraw() {
+  if (!resetArmed) { // второе нажатие в течение 3 с подтверждает сброс
+    $("resetBtn").textContent = "Точно заново?";
+    resetArmed = setTimeout(() => { resetArmed = null; $("resetBtn").textContent = "Начать заново"; }, 3000);
+    return;
   }
-  $("drawInfo").textContent = `${fmt(lastDraw.at)} · из ${pool.length} засчитанных`;
-  $("drawFoot").style.display = "flex"; $("drawBtn").disabled = false; $("drawBtn").textContent = "Перевыбрать";
+  clearTimeout(resetArmed); resetArmed = null; $("resetBtn").textContent = "Начать заново";
+  lastDraw = null; $("winners").innerHTML = "";
+  syncDrawUi();
 }
 
 function copyResult() {
   if (!lastDraw) return;
   const lines = lastDraw.picked.map((p, i) => i < counts.win ? `${i + 1} место — @${p.u} (${PRIZES[i] || "приз"})` : `Запасной ${i - counts.win + 1} — @${p.u}`);
-  navigator.clipboard.writeText(`Итоги розыгрыша AR.TEAM\n${lines.join("\n")}\nВыбрано из ${lastDraw.pool} участников, ${fmt(lastDraw.at)} МСК`);
+  navigator.clipboard.writeText(`Итоги розыгрыша AR.TEAM\n${lines.join("\n")}\nВыбрано из ${lastDraw.poolList.length} участников, ${fmt(lastDraw.at)} МСК`);
   $("copyBtn").textContent = "Скопировано"; setTimeout(() => $("copyBtn").textContent = "Скопировать", 1500);
 }
 
 document.querySelectorAll(".stepper button").forEach(b => b.onclick = () => {
   const k = b.dataset.k; counts[k] = Math.max(k === "win" ? 1 : 0, Math.min(20, counts[k] + +b.dataset.d));
   $("vWin").textContent = counts.win; $("vRes").textContent = counts.res;
+  syncDrawUi();
 });
 $("seg").onclick = e => { const f = e.target.dataset.f; if (!f) return; filter = f; [...$("seg").children].forEach(x => x.classList.toggle("on", x === e.target)); render(); };
 $("q").oninput = render;
-$("drawBtn").onclick = draw;
+$("drawBtn").onclick = drawNext;
 $("copyBtn").onclick = copyResult;
+$("resetBtn").onclick = resetDraw;
 
 async function load() {
   try { const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { data = await r.json(); render(); } } catch { /* offline */ }
